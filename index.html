@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentHub - Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🎓
+            <span>StudentHub</span>
+        </div>
+
+        <nav>
+
+            <button class="nav-item active" data-section="dashboard">
+                🏠
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-section="courses">
+                📚
+                <span>Courses</span>
+            </button>
+
+            <button class="nav-item" data-section="grades">
+                📊
+                <span>Grades</span>
+            </button>
+
+            <button class="nav-item" data-section="attendance">
+                🕒
+                <span>Attendance</span>
+            </button>
+
+            <button class="nav-item" data-section="assignments">
+                📝
+                <span>Assignments</span>
+            </button>
+
+            <button class="nav-item" data-section="profile">
+                👤
+                <span>Profile</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-item" id="themeBtn">
+                🌙
+                <span>Dark Mode</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <h1 id="pageTitle">Dashboard</h1>
+
+                <p>Welcome back, Yasir 👋</p>
+
+            </div>
+
+
+            <div class="student-mini">
+
+                <!-- NOTIFICATIONS -->
+
+                <div class="notification-wrapper">
+
+                    <button
+                        class="notification"
+                        id="notificationBtn"
+                    >
+                        🔔
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <div
+                        class="notification-dropdown"
+                        id="notificationDropdown"
+                    >
+
+                        <h3>Notifications</h3>
+
+                        <div class="notification-item">
+
+                            📝
+
+                            <div>
+                                <strong>New Assignment</strong>
+
+                                <p>
+                                    Portfolio Website is due in 2 days.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="notification-item">
+
+                            📊
+
+                            <div>
+
+                                <strong>Grade Updated</strong>
+
+                                <p>
+                                    Your Web Development grade was updated.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="notification-item">
+
+                            🕒
+
+                            <div>
+
+                                <strong>Attendance Reminder</strong>
+
+                                <p>
+                                    Keep your attendance above 90%.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE -->
+
+                <div class="avatar">
+                    YK
+                </div>
+
+                <div class="student-details">
+
+                    <strong>Yasir Khokhar</strong>
+
+                    <small>
+                        Computer Science
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="dashboard"
+            class="page-section active"
+        >
+
+            <!-- STAT CARDS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <p>Total Courses</p>
+
+                        <h2>6</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        📈
+                    </div>
+
+                    <div>
+
+                        <p>Current GPA</p>
+
+                        <h2>3.72</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        🕒
+                    </div>
+
+                    <div>
+
+                        <p>Attendance</p>
+
+                        <h2>92%</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        📝
+                    </div>
+
+                    <div>
+
+                        <p>Assignments</p>
+
+                        <h2 id="assignmentCount">
+                            3
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- GRADES -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Academic Performance
+                        </h2>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="gradesChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ATTENDANCE -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Attendance
+                        </h2>
+
+                    </div>
+
+
+                    <div class="mini-attendance">
+
+                        <div class="attendance-progress">
+
+                            <div class="attendance-value">
+                                92%
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Excellent Attendance
+                            </h3>
+
+                            <p>
+                                Keep maintaining your attendance.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COURSES -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            My Courses
+                        </h2>
+
+                        <button
+                            class="view-btn"
+                            data-go="courses"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div class="course-list">
+
+
+                        <div class="course">
+
+                            <div class="course-icon">
+                                💻
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Web Development
+                                </h3>
+
+                                <p>
+                                    Dr. Ahmed
+                                </p>
+
+                            </div>
+
+                            <span>
+                                92%
+                            </span>
+
+                        </div>
+
+
+                        <div class="course">
+
+                            <div class="course-icon">
+                                🧠
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Artificial Intelligence
+                                </h3>
+
+                                <p>
+                                    Dr. Hassan
+                                </p>
+
+                            </div>
+
+                            <span>
+                                88%
+                            </span>
+
+                        </div>
+
+
+                        <div class="course">
+
+                            <div class="course-icon">
+                                🗄️
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Database Systems
+                                </h3>
+
+                                <p>
+                                    Dr. Ali
+                                </p>
+
+                            </div>
+
+                            <span>
+                                85%
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ASSIGNMENTS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Upcoming Assignments
+                        </h2>
+
+                        <button
+                            class="view-btn"
+                            data-go="assignments"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="upcomingAssignments"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= COURSES ================= -->
+
+        <section
+            id="courses"
+            class="page-section"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    My Courses
+                </h2>
+
+                <p>
+                    Current semester courses
+                </p>
+
+            </div>
+
+
+            <div class="courses-grid">
+
+
+                <div class="big-course">
+
+                    <span>💻</span>
+
+                    <h2>
+                        Web Development
+                    </h2>
+
+                    <p>
+                        HTML, CSS, JavaScript
+                    </p>
+
+                    <div class="progress">
+
+                        <div style="width: 92%"></div>
+
+                    </div>
+
+                    <small>
+                        92% Complete
+                    </small>
+
+                </div>
+
+
+                <div class="big-course">
+
+                    <span>🧠</span>
+
+                    <h2>
+                        Artificial Intelligence
+                    </h2>
+
+                    <p>
+                        Machine Learning & AI
+                    </p>
+
+                    <div class="progress">
+
+                        <div style="width: 88%"></div>
+
+                    </div>
+
+                    <small>
+                        88% Complete
+                    </small>
+
+                </div>
+
+
+                <div class="big-course">
+
+                    <span>🗄️</span>
+
+                    <h2>
+                        Database Systems
+                    </h2>
+
+                    <p>
+                        SQL & Database Design
+                    </p>
+
+                    <div class="progress">
+
+                        <div style="width: 85%"></div>
+
+                    </div>
+
+                    <small>
+                        85% Complete
+                    </small>
+
+                </div>
+
+
+                <div class="big-course">
+
+                    <span>🌐</span>
+
+                    <h2>
+                        Computer Networks
+                    </h2>
+
+                    <p>
+                        Networking Fundamentals
+                    </p>
+
+                    <div class="progress">
+
+                        <div style="width: 80%"></div>
+
+                    </div>
+
+                    <small>
+                        80% Complete
+                    </small>
+
+                </div>
+
+
+                <div class="big-course">
+
+                    <span>⚙️</span>
+
+                    <h2>
+                        Software Engineering
+                    </h2>
+
+                    <p>
+                        Software Development
+                    </p>
+
+                    <div class="progress">
+
+                        <div style="width: 87%"></div>
+
+                    </div>
+
+                    <small>
+                        87% Complete
+                    </small>
+
+                </div>
+
+
+                <div class="big-course">
+
+                    <span>🐍</span>
+
+                    <h2>
+                        Programming
+                    </h2>
+
+                    <p>
+                        Programming Fundamentals
+                    </p>
+
+                    <div class="progress">
+
+                        <div style="width: 91%"></div>
+
+                    </div>
+
+                    <small>
+                        91% Complete
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GRADES ================= -->
+
+        <section
+            id="grades"
+            class="page-section"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    Grades
+                </h2>
+
+                <p>
+                    Your academic performance
+                </p>
+
+            </div>
+
+
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Course
+                            </th>
+
+                            <th>
+                                Midterm
+                            </th>
+
+                            <th>
+                                Final
+                            </th>
+
+                            <th>
+                                Grade
+                            </th>
+
+                            <th>
+                                GPA
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Web Development
+                            </td>
+
+                            <td>
+                                88
+                            </td>
+
+                            <td>
+                                94
+                            </td>
+
+                            <td>
+                                <span class="grade">
+                                    A
+                                </span>
+                            </td>
+
+                            <td>
+                                4.0
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Artificial Intelligence
+                            </td>
+
+                            <td>
+                                84
+                            </td>
+
+                            <td>
+                                90
+                            </td>
+
+                            <td>
+                                <span class="grade">
+                                    A-
+                                </span>
+                            </td>
+
+                            <td>
+                                3.7
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Database Systems
+                            </td>
+
+                            <td>
+                                80
+                            </td>
+
+                            <td>
+                                87
+                            </td>
+
+                            <td>
+                                <span class="grade">
+                                    B+
+                                </span>
+                            </td>
+
+                            <td>
+                                3.3
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Computer Networks
+                            </td>
+
+                            <td>
+                                78
+                            </td>
+
+                            <td>
+                                84
+                            </td>
+
+                            <td>
+                                <span class="grade">
+                                    B+
+                                </span>
+                            </td>
+
+                            <td>
+                                3.3
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE ================= -->
+
+        <section
+            id="attendance"
+            class="page-section"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    Attendance
+                </h2>
+
+                <p>
+                    Your attendance record
+                </p>
+
+            </div>
+
+
+            <div class="attendance-card">
+
+                <div class="attendance-circle">
+
+                    <strong>
+                        92%
+                    </strong>
+
+                    <span>
+                        Overall
+                    </span>
+
+                </div>
+
+
+                <div class="attendance-details">
+
+                    <div>
+
+                        <span>
+                            Web Development
+                        </span>
+
+                        <strong>
+                            95%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Artificial Intelligence
+                        </span>
+
+                        <strong>
+                            90%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Database Systems
+                        </span>
+
+                        <strong>
+                            91%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Computer Networks
+                        </span>
+
+                        <strong>
+                            89%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ASSIGNMENTS ================= -->
+
+        <section
+            id="assignments"
+            class="page-section"
+        >
+
+            <div class="section-header assignment-heading">
+
+                <div>
+
+                    <h2>
+                        Assignments
+                    </h2>
+
+                    <p>
+                        Track your upcoming work
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="add-btn"
+                    id="addAssignmentBtn"
+                >
+                    + Add Assignment
+                </button>
+
+            </div>
+
+
+            <div
+                class="assignment-grid"
+                id="assignmentGrid"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <section
+            id="profile"
+            class="page-section"
+        >
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    YK
+                </div>
+
+                <h2>
+                    Yasir Khokhar
+                </h2>
+
+                <p>
+                    Computer Science Student
+                </p>
+
+
+                <div class="profile-info">
+
+                    <div>
+
+                        <span>
+                            Student ID
+                        </span>
+
+                        <strong>
+                            CS-2026-001
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong>
+                            yasir@example.com
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Semester
+                        </span>
+
+                        <strong>
+                            4th Semester
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Department
+                        </span>
+
+                        <strong>
+                            Computer Science
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Current GPA
+                        </span>
+
+                        <strong>
+                            3.72
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= ADD ASSIGNMENT MODAL ================= -->
+
+    <div
+        class="modal"
+        id="assignmentModal"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="close-modal"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+            <h2>
+                Add Assignment
+            </h2>
+
+            <p>
+                Add a new assignment to your dashboard.
+            </p>
+
+
+            <form id="assignmentForm">
+
+                <input
+                    type="text"
+                    id="assignmentTitle"
+                    placeholder="Assignment title"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    id="assignmentCourse"
+                    placeholder="Course name"
+                    required
+                >
+
+
+                <input
+                    type="number"
+                    id="assignmentDays"
+                    placeholder="Days remaining"
+                    min="1"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Add Assignment
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
